@@ -1,0 +1,1797 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a3a7a" />
+  <title>ButlerWorks · Bentwood Woodcraft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --royal:       #1a3a7a;
+      --royal-deep:  #122954;
+      --royal-soft:  #2a4a8a;
+      --orange:      #e8873a;
+      --orange-deep: #c66e26;
+      --cream:       #f5f0e8;
+      --cream-deep:  #ece4d2;
+      --cream-warm:  #f8f3eb;
+      --paper:       #fbf7f0;
+      --oak:         #3a2a1a;
+      --oak-soft:    #5a4636;
+      --gray:        #8a7e72;
+      --gray-soft:   #c4baad;
+      --gold:        #c9a96e;
+      --green:       #3a6a4a;
+      --serif: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --safe-bottom: max(env(safe-area-inset-bottom), 12px);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    body {
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--oak);
+      background: var(--cream);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding-bottom: 92px; /* room for sticky CTA */
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image:
+        radial-gradient(circle at 25% 35%, rgba(58, 42, 26, 0.025) 0, transparent 1px),
+        radial-gradient(circle at 75% 65%, rgba(58, 42, 26, 0.018) 0, transparent 1.5px);
+      background-size: 7px 7px, 11px 11px;
+      mix-blend-mode: multiply;
+      opacity: 0.7;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+
+    .wrap { padding: 0 20px; position: relative; z-index: 2; }
+
+    /* ---------- TYPE ---------- */
+    h1, h2, h3, .serif { font-family: var(--serif); font-weight: 400; color: var(--oak); }
+    h1 { font-size: 40px; line-height: 1.05; letter-spacing: -0.015em; }
+    h2 { font-size: 30px; line-height: 1.1; letter-spacing: -0.01em; }
+    h3 { font-size: 20px; line-height: 1.2; font-weight: 500; }
+    .eyebrow {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .eyebrow--gray { color: var(--gray); }
+    .signature { font-family: var(--serif); font-style: italic; color: var(--oak-soft); }
+
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 22px;
+      border-radius: 10px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: transform 0.25s ease, background 0.2s, color 0.2s, border-color 0.2s;
+      min-height: 48px;
+    }
+    .btn--primary { background: var(--orange); color: var(--cream); box-shadow: 0 6px 18px -8px rgba(232, 135, 58, 0.55); }
+    .btn--primary:active { transform: scale(0.97); background: var(--orange-deep); }
+    .btn--secondary { background: transparent; color: var(--royal); border: 1.5px solid var(--royal); }
+    .btn--block { width: 100%; }
+
+    /* ---------- TOP BAR ===== */
+    .topbar {
+      background: var(--royal-deep);
+      color: var(--cream);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 8px 0;
+      text-align: center;
+      position: relative;
+      z-index: 30;
+    }
+    .topbar .dot {
+      display: inline-block;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--orange);
+      vertical-align: 1px;
+      margin-right: 8px;
+    }
+
+    /* ---------- NAV ---------- */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--cream);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+    }
+    .nav.scrolled {
+      background: rgba(245, 240, 232, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-color: rgba(58, 42, 26, 0.08);
+      box-shadow: 0 4px 30px -22px rgba(58, 42, 26, 0.3);
+    }
+    .nav__hamburger {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      color: var(--oak);
+      border-radius: 50%;
+      transition: background 0.2s;
+    }
+    .nav__hamburger:active { background: var(--cream-deep); }
+    .nav__hamburger svg { width: 22px; height: 22px; stroke-width: 1.8; }
+    .nav__logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav__logo .ring {
+      width: 32px;
+      height: 32px;
+      color: var(--orange);
+    }
+    .nav__logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .nav__logo-name {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--royal);
+    }
+    .nav__logo-tag {
+      font-size: 8px;
+      letter-spacing: 0.22em;
+      color: var(--gray);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+    .nav__cart {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      color: var(--oak);
+      position: relative;
+      border-radius: 50%;
+    }
+    .nav__cart:active { background: var(--cream-deep); }
+    .nav__cart svg { width: 22px; height: 22px; stroke-width: 1.6; }
+    .nav__cart-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 18px;
+      height: 18px;
+      background: var(--orange);
+      color: var(--cream);
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    /* ---------- SLIDE-OUT MENU ---------- */
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 41, 84, 0.5);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .menu-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 88%;
+      max-width: 360px;
+      background: var(--royal-deep);
+      color: var(--cream);
+      z-index: 41;
+      transform: translateX(-100%);
+      transition: transform 0.4s cubic-bezier(.2, .8, .2, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .menu.open { transform: translateX(0); }
+    .menu__header {
+      padding: 22px 20px 18px;
+      border-bottom: 1px solid rgba(245, 240, 232, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .menu__header-logo { display: flex; align-items: center; gap: 12px; }
+    .menu__header-logo .ring { width: 36px; height: 36px; color: var(--orange); }
+    .menu__header-name {
+      font-family: var(--serif);
+      font-size: 20px;
+      color: var(--cream);
+      line-height: 1;
+    }
+    .menu__header-tag {
+      font-size: 8px;
+      letter-spacing: 0.22em;
+      color: var(--orange);
+      margin-top: 5px;
+      font-weight: 600;
+    }
+    .menu__close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--cream);
+      transition: background 0.2s;
+    }
+    .menu__close:active { background: rgba(245, 240, 232, 0.1); }
+    .menu__close svg { width: 22px; height: 22px; stroke-width: 1.8; }
+    .menu__body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 24px;
+    }
+    .menu__group + .menu__group {
+      margin-top: 32px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(245, 240, 232, 0.1);
+    }
+    .menu__group-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 18px;
+    }
+    .menu__list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .menu__link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      font-family: var(--serif);
+      font-size: 24px;
+      color: var(--cream);
+      transition: color 0.2s;
+    }
+    .menu__link svg { width: 18px; height: 18px; opacity: 0.5; }
+    .menu__link:active { color: var(--orange); }
+    .menu__footer {
+      padding: 24px 24px calc(20px + var(--safe-bottom));
+      border-top: 1px solid rgba(245, 240, 232, 0.12);
+      font-size: 12px;
+      color: rgba(245, 240, 232, 0.7);
+      flex-shrink: 0;
+    }
+    .menu__footer-location {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--orange);
+      margin-bottom: 8px;
+      font-size: 10px;
+    }
+    .menu__footer-location svg { width: 12px; height: 12px; }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      padding: 36px 20px 56px;
+      position: relative;
+    }
+    .hero__bg-ring {
+      position: absolute;
+      top: -40px;
+      right: -120px;
+      width: 320px;
+      height: 320px;
+      color: var(--orange);
+      opacity: 0.08;
+      pointer-events: none;
+    }
+    .hero__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .hero__eyebrow-line { width: 30px; height: 1px; background: var(--gold); }
+    .hero h1 {
+      margin-bottom: 22px;
+    }
+    .hero h1 .accent {
+      color: var(--orange);
+      font-style: italic;
+      font-weight: 500;
+    }
+    .hero__lede {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--oak-soft);
+      margin-bottom: 32px;
+    }
+    .hero__cta-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .hero__photo {
+      aspect-ratio: 4 / 5;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--cream-deep), #d8c8a8 60%, #b8986a 100%);
+      box-shadow: 0 20px 50px -20px rgba(58, 42, 26, 0.3);
+      position: relative;
+    }
+    .hero__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero__photo-caption {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      right: 14px;
+      background: rgba(245, 240, 232, 0.94);
+      backdrop-filter: blur(10px);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--oak);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero__photo-caption .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); }
+    .hero__reviews {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--paper);
+      border-radius: 12px;
+      border: 1px solid rgba(58, 42, 26, 0.05);
+    }
+    .hero__reviews-stars {
+      color: var(--gold);
+      letter-spacing: 2px;
+      font-size: 14px;
+    }
+    .hero__reviews-text {
+      flex: 1;
+      font-size: 12px;
+      color: var(--oak-soft);
+    }
+    .hero__reviews-text strong {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--royal);
+      font-weight: 500;
+      display: block;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+    .hero__signature {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--gray);
+    }
+    .hero__signature .swatch {
+      display: inline-flex;
+    }
+    .hero__signature .swatch span {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--cream-deep);
+      border: 2px solid var(--cream);
+      margin-right: -8px;
+      background-size: cover;
+      background-position: center;
+    }
+    .hero__signature .swatch span:nth-child(1) {
+      background-image: url('mpe69z38-craig-butler.avif');
+    }
+    .hero__signature .swatch span:nth-child(2) {
+      background-image: url('mpe6p3fv-audrey-butler.webp');
+    }
+    .hero__signature-text { line-height: 1.3; }
+    .hero__signature-text small {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+
+    /* ---------- TRUST STRIP ---------- */
+    .trust {
+      background: var(--royal);
+      color: var(--cream);
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 12px;
+    }
+    .trust__item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .trust__item svg { width: 20px; height: 20px; color: var(--orange); stroke-width: 1.6; flex-shrink: 0; }
+    .trust__num {
+      font-family: var(--serif);
+      font-size: 15px;
+      line-height: 1.1;
+      color: var(--cream);
+    }
+    .trust__label {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 232, 0.6);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* ---------- SECTION HEAD ---------- */
+    .section-head {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .section-head__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-head__eyebrow-line { width: 22px; height: 1px; background: var(--gold); }
+    .section-head h2 { max-width: 18ch; margin: 0 auto; }
+    .section-head__sub {
+      margin-top: 14px;
+      color: var(--oak-soft);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    /* ---------- FEATURED ---------- */
+    .featured {
+      padding: 72px 0 64px;
+    }
+    .featured__list {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      padding: 0 20px;
+    }
+    .product {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .product__media {
+      aspect-ratio: 4 / 5;
+      background: var(--cream-warm);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 8px 24px -14px rgba(58, 42, 26, 0.2);
+      transition: transform 0.2s;
+    }
+    .product:active .product__media { transform: scale(0.99); }
+    .product__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product__badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--cream);
+      color: var(--royal);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 20px;
+      z-index: 2;
+    }
+    .product__badge--bestseller {
+      background: var(--royal);
+      color: var(--cream);
+    }
+    .product__info {
+      padding: 18px 4px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    .product__category {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .product__name {
+      font-family: var(--serif);
+      font-size: 22px;
+      color: var(--oak);
+      line-height: 1.2;
+    }
+    .product__price-block {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .product__price {
+      font-family: var(--serif);
+      font-size: 22px;
+      color: var(--oak);
+    }
+    .product__shipping {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .featured__cta {
+      text-align: center;
+      margin-top: 40px;
+      padding: 0 20px;
+    }
+
+    /* ---------- WORKSHOP ---------- */
+    .workshop {
+      background: var(--oak);
+      color: var(--cream);
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .workshop__media {
+      aspect-ratio: 5 / 3;
+      background: linear-gradient(135deg, #2a1f10, #5a4636 80%);
+      overflow: hidden;
+      position: relative;
+    }
+    .workshop__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+    }
+    .workshop__media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, var(--oak) 100%);
+    }
+    .workshop__content {
+      padding: 36px 28px 56px;
+      position: relative;
+    }
+    .workshop__quote-mark {
+      font-family: var(--serif);
+      font-size: 100px;
+      line-height: 0.6;
+      color: var(--orange);
+      margin-bottom: 18px;
+      font-style: italic;
+    }
+    .workshop__quote {
+      font-family: var(--serif);
+      font-size: 24px;
+      line-height: 1.28;
+      font-style: italic;
+      color: var(--cream);
+      margin-bottom: 18px;
+      letter-spacing: -0.005em;
+    }
+    .workshop__quote em { color: var(--orange); font-style: italic; }
+    .workshop__body {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: rgba(245, 240, 232, 0.78);
+      margin-bottom: 26px;
+    }
+    .workshop__attrib {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .workshop__attrib-line { width: 30px; height: 1px; background: var(--orange); }
+    .workshop__attrib-name {
+      font-family: var(--serif);
+      font-size: 16px;
+      color: var(--cream);
+    }
+    .workshop__attrib-role {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    /* ---------- STORY ---------- */
+    .story {
+      padding: 72px 20px;
+      background: var(--cream);
+      position: relative;
+    }
+    .story__media {
+      position: relative;
+      margin-bottom: 36px;
+    }
+    .story__photo {
+      aspect-ratio: 4 / 5;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--cream-deep);
+      box-shadow: 0 18px 40px -20px rgba(58, 42, 26, 0.3);
+      position: relative;
+    }
+    .story__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .story__photo-tag {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--cream);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--royal);
+      z-index: 3;
+    }
+    .story__photo-tag .green-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+      margin-right: 6px;
+    }
+    .story__years {
+      position: absolute;
+      top: -16px;
+      left: -8px;
+      background: var(--orange);
+      color: var(--cream);
+      border-radius: 50%;
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      box-shadow: 0 12px 24px -8px rgba(232, 135, 58, 0.5);
+      z-index: 4;
+      transform: rotate(-6deg);
+    }
+    .story__years-num {
+      font-family: var(--serif);
+      font-size: 32px;
+      line-height: 1;
+      font-style: italic;
+    }
+    .story__years-label {
+      font-size: 8px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+    .story__content h2 {
+      margin-bottom: 22px;
+    }
+    .story__content h2 .accent { font-style: italic; color: var(--orange); }
+    .story__copy {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--oak-soft);
+      margin-bottom: 18px;
+    }
+    .story__signoff {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 28px 0 32px;
+      font-size: 13px;
+    }
+    .story__signoff-line { width: 28px; height: 1px; background: var(--gold); }
+    .story__signoff strong {
+      font-family: var(--serif);
+      font-weight: 500;
+      color: var(--oak);
+    }
+    .story__signoff span { color: var(--gray); margin-left: 3px; }
+    .story__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--royal);
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid var(--orange);
+    }
+
+    /* ---------- REVIEWS ---------- */
+    .reviews {
+      padding: 64px 0;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--cream-warm) 100%);
+    }
+    .reviews__rating {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .reviews__stars {
+      color: var(--gold);
+      font-size: 22px;
+      letter-spacing: 6px;
+      margin-bottom: 12px;
+    }
+    .reviews__avg {
+      font-family: var(--serif);
+      font-size: 42px;
+      color: var(--royal);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .reviews__count {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gray);
+      font-weight: 600;
+    }
+    .reviews__carousel {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 0 20px 16px;
+    }
+    .reviews__carousel::-webkit-scrollbar { display: none; }
+    .reviews__track {
+      display: flex;
+      gap: 16px;
+    }
+    .review {
+      background: var(--paper);
+      border-radius: 14px;
+      padding: 26px 22px;
+      border: 1px solid rgba(58, 42, 26, 0.06);
+      box-shadow: 0 4px 18px -10px rgba(58, 42, 26, 0.18);
+      width: 78vw;
+      max-width: 320px;
+      flex-shrink: 0;
+      scroll-snap-align: center;
+      display: flex;
+      flex-direction: column;
+    }
+    .review__stars {
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .review__title {
+      font-family: var(--serif);
+      font-size: 19px;
+      color: var(--oak);
+      margin-bottom: 12px;
+      line-height: 1.25;
+      font-style: italic;
+    }
+    .review__body {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--oak-soft);
+      margin-bottom: 20px;
+      flex: 1;
+    }
+    .review__author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(58, 42, 26, 0.08);
+    }
+    .review__avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--cream-deep);
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-size: 15px;
+      color: var(--royal);
+    }
+    .review__name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--oak);
+    }
+    .review__meta {
+      font-size: 10px;
+      color: var(--gray);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .review__purchase { color: var(--orange); }
+    .reviews__dots {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+    .reviews__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(58, 42, 26, 0.18);
+      transition: background 0.3s, width 0.3s;
+    }
+    .reviews__dot.active {
+      width: 20px;
+      border-radius: 4px;
+      background: var(--orange);
+    }
+
+    /* ---------- NEWSLETTER ---------- */
+    .newsletter {
+      background: var(--royal);
+      color: var(--cream);
+      padding: 64px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .newsletter__ring {
+      position: absolute;
+      top: -100px;
+      left: -80px;
+      width: 260px;
+      height: 260px;
+      color: var(--orange);
+      opacity: 0.1;
+    }
+    .newsletter__ring-2 {
+      position: absolute;
+      bottom: -120px;
+      right: -100px;
+      width: 280px;
+      height: 280px;
+      color: var(--cream);
+      opacity: 0.08;
+    }
+    .newsletter__inner {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .newsletter h2 {
+      color: var(--cream);
+      margin-bottom: 14px;
+      font-size: 28px;
+    }
+    .newsletter h2 .accent { color: var(--orange); font-style: italic; }
+    .newsletter__copy {
+      font-size: 15px;
+      color: rgba(245, 240, 232, 0.78);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+    .newsletter__form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .newsletter__input {
+      width: 100%;
+      background: rgba(245, 240, 232, 0.08);
+      border: 1px solid rgba(245, 240, 232, 0.18);
+      color: var(--cream);
+      padding: 16px 18px;
+      border-radius: 10px;
+      font-family: var(--sans);
+      font-size: 15px;
+    }
+    .newsletter__input::placeholder { color: rgba(245, 240, 232, 0.5); }
+    .newsletter__input:focus {
+      outline: none;
+      border-color: var(--orange);
+      background: rgba(245, 240, 232, 0.12);
+    }
+    .newsletter__fine {
+      margin-top: 16px;
+      font-size: 11px;
+      color: rgba(245, 240, 232, 0.5);
+    }
+    .newsletter__signature {
+      margin-top: 24px;
+      font-family: var(--serif);
+      font-style: italic;
+      color: rgba(245, 240, 232, 0.75);
+      font-size: 14px;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      background: var(--royal-deep);
+      color: var(--cream);
+      padding: 56px 20px 28px;
+    }
+    .footer__brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .footer__brand .ring { width: 42px; height: 42px; color: var(--orange); }
+    .footer__brand-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      color: var(--cream);
+    }
+    .footer__brand-tag {
+      font-size: 8px;
+      letter-spacing: 0.22em;
+      color: var(--orange);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    .footer__about {
+      font-size: 13px;
+      line-height: 1.7;
+      color: rgba(245, 240, 232, 0.7);
+      margin-bottom: 22px;
+    }
+    .footer__location {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 232, 0.55);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .footer__location svg { width: 13px; height: 13px; }
+    .footer__sustain {
+      background: rgba(58, 106, 74, 0.18);
+      border: 1px solid rgba(58, 106, 74, 0.4);
+      padding: 12px 14px;
+      border-radius: 8px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 12px;
+      color: rgba(245, 240, 232, 0.8);
+      line-height: 1.5;
+      margin-bottom: 32px;
+    }
+    .footer__sustain svg {
+      width: 16px;
+      height: 16px;
+      color: #6aa07e;
+      flex-shrink: 0;
+      stroke-width: 1.6;
+      margin-top: 2px;
+    }
+    .footer__sustain strong { color: var(--cream); }
+    .footer__accordion {
+      border-bottom: 1px solid rgba(245, 240, 232, 0.1);
+    }
+    .footer__accordion summary {
+      list-style: none;
+      padding: 18px 0;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--orange);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .footer__accordion summary::-webkit-details-marker { display: none; }
+    .footer__accordion summary .chev {
+      transition: transform 0.3s;
+    }
+    .footer__accordion[open] summary .chev { transform: rotate(180deg); }
+    .footer__accordion ul {
+      list-style: none;
+      padding: 0 0 16px;
+    }
+    .footer__accordion li { margin-bottom: 12px; }
+    .footer__accordion a {
+      font-size: 14px;
+      color: rgba(245, 240, 232, 0.78);
+    }
+    .footer__socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 28px;
+      margin-bottom: 24px;
+    }
+    .footer__socials a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 240, 232, 0.18);
+      display: grid;
+      place-items: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .footer__socials svg { width: 16px; height: 16px; color: var(--cream); }
+    .footer__copy {
+      font-size: 11px;
+      color: rgba(245, 240, 232, 0.4);
+      letter-spacing: 0.08em;
+    }
+
+    /* ---------- STICKY BOTTOM CTA ---------- */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(245, 240, 232, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 12px 20px calc(12px + var(--safe-bottom));
+      border-top: 1px solid rgba(58, 42, 26, 0.08);
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transform: translateY(0);
+      transition: transform 0.4s ease;
+    }
+    .sticky-cta.hidden { transform: translateY(120%); }
+    .sticky-cta__thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: var(--cream-deep);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .sticky-cta__thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .sticky-cta__text {
+      flex: 1;
+      min-width: 0;
+    }
+    .sticky-cta__name {
+      font-family: var(--serif);
+      font-size: 15px;
+      color: var(--oak);
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sticky-cta__sub {
+      font-size: 11px;
+      color: var(--gray);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+    .sticky-cta__sub strong { color: var(--orange); }
+    .sticky-cta .btn { padding: 12px 18px; min-height: 44px; }
+
+    /* ---------- TOAST ---------- */
+    .toast {
+      position: fixed;
+      top: 80px;
+      left: 16px;
+      right: 16px;
+      background: var(--paper);
+      color: var(--oak);
+      padding: 14px 16px;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px -16px rgba(58, 42, 26, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 100;
+      transform: translateY(-180%);
+      transition: transform 0.4s cubic-bezier(.2, .9, .3, 1.2);
+      border: 1px solid rgba(58, 42, 26, 0.08);
+    }
+    .toast.show { transform: translateY(0); }
+    .toast__icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(58, 106, 74, 0.12);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--green);
+    }
+    .toast__icon svg { width: 18px; height: 18px; stroke-width: 2; }
+    .toast__body { line-height: 1.3; }
+    .toast__title { font-weight: 600; font-size: 13px; }
+    .toast__msg { font-size: 12px; color: var(--gray); margin-top: 2px; }
+
+    /* ---------- REVEAL ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(.2,.7,.2,1), transform 0.7s cubic-bezier(.2,.7,.2,1);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- ===== REUSABLE BRUSHSTROKE RING ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence baseFrequency="0.022 0.04" numOctaves="2" seed="2" />
+        <feDisplacementMap in="SourceGraphic" scale="4.5" />
+      </filter>
+      <filter id="rough-soft" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence baseFrequency="0.035 0.06" numOctaves="2" seed="5" />
+        <feDisplacementMap in="SourceGraphic" scale="2.5" />
+      </filter>
+      <symbol id="ring" viewBox="0 0 100 100">
+        <g filter="url(#rough)">
+          <circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" />
+          <circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-dasharray="4 7" opacity="0.55" transform="rotate(28 50 50)" />
+        </g>
+      </symbol>
+      <symbol id="ring-soft" viewBox="0 0 100 100">
+        <g filter="url(#rough-soft)">
+          <circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===== TOP BAR ===== -->
+  <div class="topbar"><span class="dot"></span>Free shipping · Eugene, OR</div>
+
+  <!-- ===== NAV ===== -->
+  <header class="nav" id="nav">
+    <button class="nav__hamburger" id="menu-open" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+    </button>
+    <a href="#" class="nav__logo">
+      <span class="ring"><svg viewBox="0 0 100 100" style="width:100%;height:100%"><use href="#ring" /></svg></span>
+      <span class="nav__logo-text">
+        <span class="nav__logo-name">ButlerWorks</span>
+        <span class="nav__logo-tag">BENTWOOD</span>
+      </span>
+    </a>
+    <button class="nav__cart" id="cart-btn" aria-label="Cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 7h12l-1.5 11a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8L6 7z" /><path d="M9 7V5a3 3 0 1 1 6 0v2" /></svg>
+      <span class="nav__cart-badge" id="cart-count">0</span>
+    </button>
+  </header>
+
+  <!-- ===== SLIDE-OUT MENU ===== -->
+  <div class="menu-overlay" id="menu-overlay"></div>
+  <aside class="menu" id="menu">
+    <div class="menu__header">
+      <div class="menu__header-logo">
+        <span class="ring"><svg viewBox="0 0 100 100" style="width:100%;height:100%"><use href="#ring" /></svg></span>
+        <div>
+          <div class="menu__header-name">ButlerWorks</div>
+          <div class="menu__header-tag">BENTWOOD WOODCRAFT</div>
+        </div>
+      </div>
+      <button class="menu__close" id="menu-close" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 6l12 12M18 6l-12 12" /></svg>
+      </button>
+    </div>
+    <div class="menu__body">
+      <div class="menu__group">
+        <div class="menu__group-label">Shop the Collection</div>
+        <ul class="menu__list">
+          <li><a href="#" class="menu__link">Plant Hangers
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6" /></svg>
+          </a></li>
+          <li><a href="#" class="menu__link">Kitchen Tools
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6" /></svg>
+          </a></li>
+          <li><a href="#" class="menu__link">Back Scratchers
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6" /></svg>
+          </a></li>
+          <li><a href="#" class="menu__link">Gift Cards
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6" /></svg>
+          </a></li>
+        </ul>
+      </div>
+      <div class="menu__group">
+        <div class="menu__group-label">About</div>
+        <ul class="menu__list">
+          <li><a href="#" class="menu__link">Our Story
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6" /></svg>
+          </a></li>
+          <li><a href="#" class="menu__link">The Workshop
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6" /></svg>
+          </a></li>
+          <li><a href="#" class="menu__link">Festival Dates
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6" /></svg>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="menu__footer">
+      <div class="menu__footer-location">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s-7-7-7-13a7 7 0 1 1 14 0c0 6-7 13-7 13z" /><circle cx="12" cy="9" r="2.5" /></svg>
+        Handcrafted in Eugene, OR
+      </div>
+      Craig &amp; Audrey · Open Mon-Fri · Saturday Market most weekends
+    </div>
+  </aside>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero__bg-ring"><svg viewBox="0 0 100 100" style="width:100%;height:100%"><use href="#ring" /></svg></div>
+    <div class="hero__eyebrow reveal">
+      <span class="hero__eyebrow-line"></span>
+      <span class="eyebrow">Eugene, OR · Est. 1984</span>
+    </div>
+    <h1 class="reveal">Handmade <span class="accent">bentwood</span> for home and garden.</h1>
+    <p class="hero__lede reveal">Forty years of woodworking, one curve at a time. Shaped by hand in our Eugene workshop, built for everyday use.</p>
+    <div class="hero__cta-row reveal">
+      <a href="#featured" class="btn btn--primary btn--block">
+        Shop the Collection
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+      </a>
+      <a href="#story" class="btn btn--secondary btn--block">Meet the Makers</a>
+    </div>
+    <div class="hero__photo reveal">
+      <img src="mpe69z37-plant-hangar.avif" alt="ButlerWorks bentwood plant hanger with a trailing pothos" loading="lazy" />
+      <div class="hero__photo-caption">
+        <span class="dot"></span>
+        Half Moon Plant Hanger, with copper dish
+      </div>
+    </div>
+    <div class="hero__reviews reveal">
+      <div>
+        <div class="hero__reviews-stars">★ ★ ★ ★ ★</div>
+      </div>
+      <div class="hero__reviews-text">
+        <strong>5.0 average</strong>
+        From 983 verified reviews on Etsy
+      </div>
+    </div>
+    <div class="hero__signature reveal">
+      <span class="swatch">
+        <span></span>
+        <span></span>
+      </span>
+      <div class="hero__signature-text">
+        <span class="signature">Craig &amp; Audrey Butler</span>
+        <small>Father &amp; Daughter · Two pairs of hands</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRUST STRIP ===== -->
+  <section class="trust">
+    <div class="trust__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h13l4 4v6h-2a2 2 0 1 1-4 0H9a2 2 0 1 1-4 0H3V7z" /><circle cx="7" cy="17" r="2" /><circle cx="15" cy="17" r="2" /></svg>
+      <div>
+        <div class="trust__num">Free shipping</div>
+        <div class="trust__label">Every order</div>
+      </div>
+    </div>
+    <div class="trust__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2 14.6 8.4 21.5 9 16.4 13.7 18 20.5 12 17 6 20.5 7.6 13.7 2.5 9 9.4 8.4z" /></svg>
+      <div>
+        <div class="trust__num">5.0 · 983</div>
+        <div class="trust__label">Verified reviews</div>
+      </div>
+    </div>
+    <div class="trust__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2C8 6 6 10 6 14a6 6 0 0 0 12 0c0-4-2-8-6-12z" /><path d="M9 14c0-3 1.5-5 3-7" /></svg>
+      <div>
+        <div class="trust__num">No plastic</div>
+        <div class="trust__label">Biodegradable</div>
+      </div>
+    </div>
+    <div class="trust__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h16v13H4z" /><path d="M4 7 8 3h8l4 4" /><path d="M9 11h6" /></svg>
+      <div>
+        <div class="trust__num">Heirloom</div>
+        <div class="trust__label">One at a time</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED ===== -->
+  <section class="featured" id="featured">
+    <div class="section-head reveal" style="padding: 0 20px;">
+      <div class="section-head__eyebrow">
+        <span class="section-head__eyebrow-line"></span>
+        <span class="eyebrow">The three pieces</span>
+        <span class="section-head__eyebrow-line"></span>
+      </div>
+      <h2>Patient curves, by hand.</h2>
+      <p class="section-head__sub">A small catalog on purpose. Each piece is something Craig wanted in his own house.</p>
+    </div>
+    <div class="featured__list">
+      <article class="product reveal" data-name="Half Moon Plant Hanger" data-price="72" id="featured-anchor">
+        <div class="product__media">
+          <span class="product__badge product__badge--bestseller">Bestseller</span>
+          <img src="mpe69z37-plant-hangar.avif" alt="ButlerWorks adjustable half moon bentwood plant hanger with copper dish and chain" loading="lazy" />
+        </div>
+        <div class="product__info">
+          <div>
+            <div class="product__category">Plant Hangers</div>
+            <div class="product__name">Half Moon Plant Hanger</div>
+          </div>
+          <div class="product__price-block">
+            <div class="product__price">$72</div>
+            <div class="product__shipping">Free shipping</div>
+          </div>
+        </div>
+      </article>
+      <article class="product reveal" data-name="Cherry Wood Salad Tongs" data-price="32">
+        <div class="product__media">
+          <span class="product__badge">New stain</span>
+          <img src="mpe69z38-salad-tongs.avif" alt="ButlerWorks steam-bent cherry wood salad tongs" loading="lazy" />
+        </div>
+        <div class="product__info">
+          <div>
+            <div class="product__category">Kitchen Tools</div>
+            <div class="product__name">Cherry Wood Salad Tongs</div>
+          </div>
+          <div class="product__price-block">
+            <div class="product__price">From $32</div>
+            <div class="product__shipping">Free shipping</div>
+          </div>
+        </div>
+      </article>
+      <article class="product reveal" data-name="Tennessee Cedar Back Scratcher" data-price="32">
+        <div class="product__media">
+          <img src="mpe6ok06-back-scratcher.webp" alt="Bentwood back scratcher with a straight Tennessee cedar handle on a linen surface" loading="lazy" />
+        </div>
+        <div class="product__info">
+          <div>
+            <div class="product__category">Back Scratchers</div>
+            <div class="product__name">Tennessee Cedar Back Scratcher</div>
+          </div>
+          <div class="product__price-block">
+            <div class="product__price">From $32</div>
+            <div class="product__shipping">Free shipping</div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="featured__cta reveal">
+      <a href="#" class="btn btn--secondary btn--block">
+        Browse the full shop
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== WORKSHOP QUOTE ===== -->
+  <section class="workshop">
+    <div class="workshop__media">
+      <img src="mpe69z38-craig-butler.avif" alt="Craig Butler in his Eugene, Oregon workshop" loading="lazy" />
+    </div>
+    <div class="workshop__content">
+      <div class="workshop__quote-mark">"</div>
+      <p class="workshop__quote">Hi there, and welcome to my shop. I've spent the past forty years woodworking. <em>I enjoy making high-quality, functional woodcrafts.</em></p>
+      <p class="workshop__body">I think they look good in every home and make great gifts. I also believe strongly in sustainability, so we use biodegradable packaging instead of single-use plastic. Thanks for stopping by.</p>
+      <div class="workshop__attrib">
+        <span class="workshop__attrib-line"></span>
+        <div>
+          <div class="workshop__attrib-name">Craig Butler</div>
+          <div class="workshop__attrib-role">Founder · Maker · Father</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STORY ===== -->
+  <section class="story" id="story">
+    <div class="story__media reveal">
+      <div class="story__years">
+        <div>
+          <div class="story__years-num">40<span style="font-style:italic; font-size:18px;">yrs</span></div>
+          <div class="story__years-label">Bentwood</div>
+        </div>
+      </div>
+      <div class="story__photo">
+        <span class="story__photo-tag"><span class="green-dot"></span>In the workshop</span>
+        <img src="mpe7lq4q-large-hanger-wishbone.jpg" alt="A large steam-bent wishbone plant hanger" loading="lazy" />
+      </div>
+    </div>
+    <div class="story__content reveal">
+      <div class="hero__eyebrow" style="margin-bottom:18px;">
+        <span class="hero__eyebrow-line"></span>
+        <span class="eyebrow eyebrow--gray">Our Story</span>
+      </div>
+      <h2>A family workshop in <span class="accent">Eugene.</span></h2>
+      <p class="story__copy">Craig started bending wood in 1984, out of a garage in Eugene with a borrowed pressure cooker. He thought the most useful things in a kitchen should also be the prettiest.</p>
+      <p class="story__copy">Four decades later, his daughter Audrey works alongside him. Every piece passes through both their hands before it ships.</p>
+      <div class="story__signoff">
+        <span class="story__signoff-line"></span>
+        <div>
+          <strong>Craig &amp; Audrey</strong>
+          <span>Father &amp; Daughter · Eugene, OR</span>
+        </div>
+      </div>
+      <a href="#" class="story__link">
+        Read the full story
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== REVIEWS ===== -->
+  <section class="reviews">
+    <div class="reviews__rating reveal">
+      <div class="reviews__stars">★ ★ ★ ★ ★</div>
+      <div class="reviews__avg">5.0 average</div>
+      <div class="reviews__count">983 reviews · 3,200+ shipped</div>
+    </div>
+    <div class="reviews__carousel" id="reviews-carousel">
+      <div class="reviews__track">
+        <article class="review">
+          <div class="review__stars">★ ★ ★ ★ ★</div>
+          <h4 class="review__title">"Feels like an heirloom."</h4>
+          <p class="review__body">Bought one for my mother and ended up ordering a second for myself within the week. The curve catches the morning light in a way I wasn't expecting.</p>
+          <div class="review__author">
+            <div class="review__avatar">E</div>
+            <div>
+              <div class="review__name">Elena R.</div>
+              <div class="review__meta">Verified · <span class="review__purchase">Plant Hanger</span></div>
+            </div>
+          </div>
+        </article>
+        <article class="review">
+          <div class="review__stars">★ ★ ★ ★ ★</div>
+          <h4 class="review__title">"A piece of art that works."</h4>
+          <p class="review__body">I cook nearly every night and these have become my favorite tool in the kitchen. Balanced, soft on the hand, beautiful on the counter. Craig included a handwritten note about the wood.</p>
+          <div class="review__author">
+            <div class="review__avatar">M</div>
+            <div>
+              <div class="review__name">Marcus L.</div>
+              <div class="review__meta">Verified · <span class="review__purchase">Salad Tongs</span></div>
+            </div>
+          </div>
+        </article>
+        <article class="review">
+          <div class="review__stars">★ ★ ★ ★ ★</div>
+          <h4 class="review__title">"Found them at the market."</h4>
+          <p class="review__body">First met Craig at the Eugene Saturday Market. Bought a back scratcher on a whim and have given six as housewarming gifts since. Every recipient texts me asking where it's from.</p>
+          <div class="review__author">
+            <div class="review__avatar">J</div>
+            <div>
+              <div class="review__name">Jess T.</div>
+              <div class="review__meta">Verified · <span class="review__purchase">Back Scratcher</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="reviews__dots">
+      <span class="reviews__dot active"></span>
+      <span class="reviews__dot"></span>
+      <span class="reviews__dot"></span>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="newsletter">
+    <div class="newsletter__ring"><svg viewBox="0 0 100 100" style="width:100%;height:100%"><use href="#ring" /></svg></div>
+    <div class="newsletter__ring-2"><svg viewBox="0 0 100 100" style="width:100%;height:100%"><use href="#ring-soft" /></svg></div>
+    <div class="newsletter__inner">
+      <div class="hero__eyebrow" style="justify-content:center; margin-bottom:16px;">
+        <span class="hero__eyebrow-line" style="background:var(--orange);"></span>
+        <span class="eyebrow">A note now and then</span>
+        <span class="hero__eyebrow-line" style="background:var(--orange);"></span>
+      </div>
+      <h2>News from the <span class="accent">workshop.</span></h2>
+      <p class="newsletter__copy">New stains, new pieces, festival dates, and a photo of the shop dog once in a while. No more than once a month.</p>
+      <form class="newsletter__form" id="newsletter-form" novalidate>
+        <input type="email" class="newsletter__input" placeholder="your@email.com" required />
+        <button type="submit" class="btn btn--primary btn--block">Subscribe</button>
+      </form>
+      <p class="newsletter__fine">Unsubscribe in one click.</p>
+      <p class="newsletter__signature">Audrey</p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer__brand">
+      <span class="ring"><svg viewBox="0 0 100 100" style="width:100%;height:100%"><use href="#ring" /></svg></span>
+      <div>
+        <div class="footer__brand-name">ButlerWorks</div>
+        <div class="footer__brand-tag">BENTWOOD WOODCRAFT</div>
+      </div>
+    </div>
+    <p class="footer__about">A small, family-run woodcraft studio. Father and daughter, four decades of steam-bent curves.</p>
+    <div class="footer__location">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s-7-7-7-13a7 7 0 1 1 14 0c0 6-7 13-7 13z" /><circle cx="12" cy="9" r="2.5" /></svg>
+      Handcrafted in Eugene, OR
+    </div>
+    <div class="footer__sustain">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2C8 6 6 10 6 14a6 6 0 0 0 12 0c0-4-2-8-6-12z" /><path d="M9 14c0-3 1.5-5 3-7" /></svg>
+      <span><strong>No plastic, ever.</strong> Biodegradable packaging. Kraft paper, hemp twine, and a thank-you card.</span>
+    </div>
+
+    <details class="footer__accordion" open>
+      <summary>Shop
+        <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" /></svg>
+      </summary>
+      <ul>
+        <li><a href="#">Plant Hangers</a></li>
+        <li><a href="#">Kitchen Tools</a></li>
+        <li><a href="#">Back Scratchers</a></li>
+        <li><a href="#">Gift Cards</a></li>
+      </ul>
+    </details>
+    <details class="footer__accordion">
+      <summary>About
+        <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" /></svg>
+      </summary>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">The Workshop</a></li>
+        <li><a href="#">Festival Dates</a></li>
+      </ul>
+    </details>
+    <details class="footer__accordion">
+      <summary>Policies
+        <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" /></svg>
+      </summary>
+      <ul>
+        <li><a href="#">Shipping</a></li>
+        <li><a href="#">Returns &amp; Repair</a></li>
+        <li><a href="#">Care &amp; Conditioning</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </details>
+    <details class="footer__accordion">
+      <summary>Connect
+        <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" /></svg>
+      </summary>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Etsy Shop</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </details>
+
+    <div class="footer__socials">
+      <a href="#" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+      </a>
+      <a href="#" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1z" fill="currentColor" stroke="none" /></svg>
+      </a>
+      <a href="#" aria-label="Etsy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10" /><text x="12" y="16" text-anchor="middle" fill="currentColor" font-family="serif" font-size="13" font-weight="700" font-style="italic">e</text></svg>
+      </a>
+    </div>
+    <div class="footer__copy">© 2026 ButlerWorks Bentwood Woodcraft. Made one curve at a time.</div>
+  </footer>
+
+  <!-- ===== STICKY BOTTOM CTA ===== -->
+  <div class="sticky-cta" id="sticky-cta">
+    <div class="sticky-cta__thumb">
+      <img src="mpe69z37-plant-hangar.avif" alt="" />
+    </div>
+    <div class="sticky-cta__text">
+      <div class="sticky-cta__name">Half Moon Plant Hanger</div>
+      <div class="sticky-cta__sub"><strong>$72</strong> · Free shipping</div>
+    </div>
+    <a href="#featured-anchor" class="btn btn--primary" id="sticky-add">
+      Shop
+    </a>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast">
+    <div class="toast__icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6 9 17l-5-5" /></svg>
+    </div>
+    <div class="toast__body">
+      <div class="toast__title" id="toast-title">Added to cart</div>
+      <div class="toast__msg" id="toast-msg">Your piece is waiting at the bench.</div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Sticky nav ----------
+    const nav = document.getElementById('nav');
+    const stickyCta = document.getElementById('sticky-cta');
+    let lastY = 0;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      nav.classList.toggle('scrolled', y > 20);
+      // Hide CTA when scrolling up near top, show otherwise
+      if (y < 200) stickyCta.classList.add('hidden');
+      else stickyCta.classList.remove('hidden');
+      lastY = y;
+    });
+    stickyCta.classList.add('hidden');
+
+    // ---------- Menu ----------
+    const menu = document.getElementById('menu');
+    const overlay = document.getElementById('menu-overlay');
+    function openMenu() {
+      menu.classList.add('open');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      menu.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('menu-open').addEventListener('click', openMenu);
+    document.getElementById('menu-close').addEventListener('click', closeMenu);
+    overlay.addEventListener('click', closeMenu);
+
+    // ---------- Reveal ----------
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    // ---------- Cart ----------
+    let cartCount = 0;
+    const cartBadge = document.getElementById('cart-count');
+    const toast = document.getElementById('toast');
+    const toastTitle = document.getElementById('toast-title');
+    const toastMsg = document.getElementById('toast-msg');
+    let toastTimer;
+
+    function showToast(title, msg) {
+      toastTitle.textContent = title;
+      toastMsg.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    document.querySelectorAll('.product').forEach((p) => {
+      p.addEventListener('click', (e) => {
+        e.preventDefault();
+        const name = p.dataset.name;
+        const price = p.dataset.price;
+        cartCount += 1;
+        cartBadge.textContent = cartCount;
+        showToast(`${name} added`, `$${price} · Free shipping · Eugene, OR`);
+      });
+    });
+
+    document.getElementById('sticky-add').addEventListener('click', (e) => {
+      e.preventDefault();
+      cartCount += 1;
+      cartBadge.textContent = cartCount;
+      showToast('Half Moon Plant Hanger added', '$72 · Free shipping · Eugene, OR');
+    });
+
+    document.getElementById('cart-btn').addEventListener('click', (e) => {
+      if (cartCount === 0) {
+        showToast('Your cart is empty', 'Browse the collection. Every order ships free.');
+      } else {
+        showToast(`${cartCount} ${cartCount === 1 ? 'piece' : 'pieces'} in your cart`, 'Tap to view your cart.');
+      }
+    });
+
+    // ---------- Newsletter ----------
+    const newsletterForm = document.getElementById('newsletter-form');
+    newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = newsletterForm.querySelector('input');
+      const email = input.value.trim();
+      if (!email || !email.includes('@')) {
+        input.style.borderColor = '#e8873a';
+        input.focus();
+        return;
+      }
+      input.value = '';
+      showToast('Welcome to the workshop', `We'll send a note to ${email} once a month.`);
+    });
+
+    // ---------- Reviews dots ----------
+    const carousel = document.getElementById('reviews-carousel');
+    const dots = document.querySelectorAll('.reviews__dot');
+    carousel.addEventListener('scroll', () => {
+      const x = carousel.scrollLeft;
+      const w = carousel.offsetWidth;
+      const i = Math.round(x / (w * 0.8));
+      dots.forEach((d, di) => d.classList.toggle('active', di === Math.min(i, dots.length - 1)));
+    });
+  </script>
+
+</body>
+</html>
